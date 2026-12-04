@@ -108,6 +108,8 @@
     right: 0;
     top: 0;
     z-index: 5;
+    display: flex;
+    gap: 8px;
   }
 
   .icon-btn {
@@ -974,6 +976,15 @@
     <div class="topbar">
       <span class="today-badge" id="todayBadge" aria-hidden="true">Сегодня</span>
       <div class="top-actions">
+        <button class="icon-btn" id="downloadBtn" type="button"
+                aria-label="Скачать приложение" title="Скачать приложение">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+               stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M12 3v12"/>
+            <path d="M7 10l5 5 5-5"/>
+            <path d="M4 20h16"/>
+          </svg>
+        </button>
         <button class="icon-btn" id="editBtn" type="button" aria-label="Редактировать расписание" title="Редактировать">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
                stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
@@ -1001,6 +1012,8 @@
 <script>
   const STORAGE_KEY = 'school_schedules_v2';
   const OLD_KEY = 'school_schedule_v1';
+
+  const APP_URL = 'https://github.com/georalekseev-creator/lessons_schedule/raw/refs/heads/main/уроки.apk';
 
   const dayNames = ['Понедельник', 'Вторник', 'Среда', 'Четверг', 'Пятница', 'Суббота'];
   const colors = ['#6c8cff', '#a78bfa', '#f472b6', '#fbbf24', '#34d399', '#22d3ee'];
@@ -1119,6 +1132,7 @@
   const lessonsEl = document.getElementById('lessons');
   const dotsEl = document.getElementById('dots');
   const editBtn = document.getElementById('editBtn');
+  const downloadBtn = document.getElementById('downloadBtn');
   const todayBadge = document.getElementById('todayBadge');
 
   const welcomeName = document.getElementById('welcomeName');
@@ -1140,6 +1154,10 @@
   const renameName = document.getElementById('renameName');
   const cancelRename = document.getElementById('cancelRename');
   const confirmRename = document.getElementById('confirmRename');
+
+  downloadBtn.addEventListener('click', () => {
+    window.open(APP_URL, '_blank', 'noopener');
+  });
 
   dayNames.forEach(() => {
     const dot = document.createElement('span');
