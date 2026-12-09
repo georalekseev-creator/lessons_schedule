@@ -138,6 +138,54 @@
     box-shadow: 0 0 24px -2px var(--c), 0 0 50px -8px var(--c);
   }
 
+  /* Меню-кнопка закреплена в шапке, как и остальные иконки */
+  .menu-btn {
+    position: absolute;
+    left: 0;
+    bottom: 0;
+    z-index: 5;
+    width: 46px;
+    height: 46px;
+    padding: 0;
+    border-radius: 15px;
+    border: 1px solid rgba(255, 255, 255, .14);
+    background: rgba(255, 255, 255, .06);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    cursor: pointer;
+    display: block;
+    transition: background .3s ease, border-color .3s ease;
+
+    -webkit-tap-highlight-color: transparent;
+    -webkit-touch-callout: none;
+    -webkit-user-select: none;
+    user-select: none;
+    touch-action: manipulation;
+  }
+
+  .menu-btn:focus:not(:focus-visible) { outline: none; }
+  .menu-btn * {
+    -webkit-tap-highlight-color: transparent;
+    -webkit-user-select: none;
+    user-select: none;
+    pointer-events: none;
+  }
+
+  .menu-btn:hover { background: rgba(255, 255, 255, .1); border-color: rgba(255, 255, 255, .3); }
+  .menu-btn .bar {
+    position: absolute;
+    left: 50%;
+    top: 50%;
+    width: 20px;
+    height: 2px;
+    margin: -1px 0 0 -10px;
+    border-radius: 2px;
+    background: #aab4d4;
+  }
+  .menu-btn .bar:nth-child(1) { transform: translateY(-7px); }
+  .menu-btn .bar:nth-child(2) { transform: translateY(0); }
+  .menu-btn .bar:nth-child(3) { transform: translateY(7px); }
+
   .stage {
     width: 100%;
     display: flex;
@@ -452,67 +500,6 @@
   }
   .dot.active { width: 24px; border-radius: 99px; background: var(--c); box-shadow: 0 0 16px var(--c); }
 
-  .hint {
-    margin-top: 20px;
-    text-align: center;
-    font-size: 13px;
-    line-height: 1.5;
-    letter-spacing: .4px;
-    color: #5d6788;
-    animation: rise .9s .4s cubic-bezier(.2, .8, .2, 1) backwards;
-  }
-
-  .menu-btn {
-    position: fixed;
-    z-index: 60;
-    width: 46px;
-    height: 46px;
-    padding: 0;
-    border-radius: 15px;
-    border: 1px solid rgba(255, 255, 255, .14);
-    background: rgba(255, 255, 255, .06);
-    backdrop-filter: blur(12px);
-    -webkit-backdrop-filter: blur(12px);
-    cursor: pointer;
-    display: none;
-    opacity: 1;
-    transform: scale(1);
-    transition: opacity .35s cubic-bezier(.4, 0, .6, 1), transform .35s cubic-bezier(.4, 0, .6, 1), background .3s ease, border-color .3s ease;
-    will-change: opacity, transform;
-
-    /* Исправление подсветки и выделения при нажатии */
-    -webkit-tap-highlight-color: transparent;
-    -webkit-touch-callout: none;
-    -webkit-user-select: none;
-    user-select: none;
-    touch-action: manipulation;
-  }
-
-  .menu-btn:focus:not(:focus-visible) { outline: none; }
-  .menu-btn * {
-    -webkit-tap-highlight-color: transparent;
-    -webkit-user-select: none;
-    user-select: none;
-    pointer-events: none;
-  }
-
-  body:not(.setup-mode) .menu-btn { display: block; }
-  .menu-btn:hover { background: rgba(255, 255, 255, .1); border-color: rgba(255, 255, 255, .3); }
-  .menu-btn .bar {
-    position: absolute;
-    left: 50%;
-    top: 50%;
-    width: 20px;
-    height: 2px;
-    margin: -1px 0 0 -10px;
-    border-radius: 2px;
-    background: #aab4d4;
-  }
-  .menu-btn .bar:nth-child(1) { transform: translateY(-7px); }
-  .menu-btn .bar:nth-child(2) { transform: translateY(0); }
-  .menu-btn .bar:nth-child(3) { transform: translateY(7px); }
-  .menu-btn.open { opacity: 0; transform: scale(.8); pointer-events: none; }
-
   .drawer-overlay {
     position: fixed;
     inset: 0;
@@ -721,17 +708,6 @@
     color: #9fb2ff;
   }
 
-  .drawer-hint {
-    margin: 0;
-    padding: 0 4px;
-    font-size: 11px;
-    line-height: 1.5;
-    color: #5d6788;
-    text-align: center;
-    letter-spacing: .3px;
-  }
-  .drawer-hint b { color: #8b97bd; font-weight: 700; }
-
   .welcome {
     position: fixed;
     inset: 0;
@@ -743,7 +719,6 @@
   }
   body.setup-mode .welcome { display: flex; }
   body.setup-mode .app { display: none; }
-  body.setup-mode .menu-btn { display: none; }
 
   .welcome-card {
     width: 100%;
@@ -981,13 +956,81 @@
   /* ===== Экран будильника ===== */
   #alarmView { --c: #fbbf24; }
 
+  /* ===== Выбор мелодии ===== */
+  .ringtone-box {
+    position: relative;
+    z-index: 1;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-top: 24px;
+    padding: 13px 16px;
+    border-radius: 16px;
+    border: 1px dashed color-mix(in srgb, var(--c) 55%, transparent);
+    background: rgba(255, 255, 255, .025);
+  }
+  .ringtone-box.loaded {
+    border-style: solid;
+    border-color: color-mix(in srgb, var(--c) 42%, transparent);
+    background: linear-gradient(90deg, rgba(255,255,255,.07), rgba(255,255,255,.012));
+    box-shadow:
+      0 0 0 1px color-mix(in srgb, var(--c) 15%, transparent),
+      0 0 26px -12px var(--c);
+  }
+  .ringtone-icon {
+    flex: none;
+    font-size: 24px;
+    line-height: 1;
+    filter: drop-shadow(0 0 10px var(--c));
+  }
+  .ringtone-info { flex: 1; min-width: 0; }
+  .ringtone-title {
+    font-size: 14.5px;
+    font-weight: 700;
+    color: #eef1ff;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+  .ringtone-sub {
+    font-size: 11.5px;
+    color: #8b97bd;
+    margin-top: 3px;
+    letter-spacing: .3px;
+  }
+  .ringtone-btns { display: flex; gap: 8px; flex: none; }
+  .ringtone-btn {
+    display: grid;
+    place-items: center;
+    width: 32px;
+    height: 32px;
+    padding: 0;
+    border-radius: 9px;
+    border: 1px solid rgba(255, 255, 255, .12);
+    background: rgba(255, 255, 255, .06);
+    color: var(--c);
+    font-size: 15px;
+    font-weight: 900;
+    line-height: 1;
+    cursor: pointer;
+    transition: background .2s ease, color .2s ease, transform .2s ease;
+  }
+  .ringtone-btn:hover { background: rgba(255, 255, 255, .14); color: #fff; }
+  .ringtone-btn:active { transform: scale(.92); }
+  .ringtone-btn.playing {
+    background: var(--c);
+    color: #0a0c14;
+    border-color: transparent;
+    box-shadow: 0 0 16px var(--c);
+  }
+
   .alarm-list {
     position: relative;
     z-index: 1;
     display: flex;
     flex-direction: column;
     gap: 12px;
-    margin-top: 24px;
+    margin-top: 12px;
   }
   .alarm-item {
     display: flex;
@@ -1159,6 +1202,8 @@
     .hw-lesson-name, .hw-input { font-size: 14px; }
     .alarm-time { font-size: 24px; }
     .ring-time { font-size: 40px; }
+    .ringtone-box { padding: 11px 12px; border-radius: 14px; gap: 9px; }
+    .ringtone-title { font-size: 13.5px; }
   }
 
   @media (prefers-reduced-motion: reduce) {
@@ -1183,12 +1228,6 @@
     </div>
   </div>
 
-  <button class="menu-btn" id="menuBtn" type="button" aria-label="Меню" aria-expanded="false">
-    <span class="bar"></span>
-    <span class="bar"></span>
-    <span class="bar"></span>
-  </button>
-
   <div class="drawer-overlay" id="drawerOverlay"></div>
   <aside class="drawer" id="drawer" aria-label="Меню расписаний">
     <div class="drawer-header">
@@ -1200,9 +1239,6 @@
       <span class="plus">+</span>
       <span>Создать расписание</span>
     </button>
-    <p class="drawer-hint">
-      <b>Карандаш</b> — переименовать · <b>зажать 10 сек</b> — удалить
-    </p>
   </aside>
 
   <div class="modal-backdrop" id="createModal" role="dialog" aria-modal="true">
@@ -1247,7 +1283,7 @@
     <div class="ring-card">
       <div class="ring-icon">⏰</div>
       <div class="ring-time" id="ringTime">08:00</div>
-      <p>Сработал будильник</p>
+      <p id="ringText">Сработал будильник</p>
       <button class="modal-btn primary" id="ringStop" type="button">Стоп</button>
     </div>
   </div>
@@ -1255,6 +1291,11 @@
   <main class="app" id="app">
     <div class="topbar">
       <span class="today-badge" id="todayBadge" aria-hidden="true">Сегодня</span>
+      <button class="menu-btn" id="menuBtn" type="button" aria-label="Меню" aria-expanded="false">
+        <span class="bar"></span>
+        <span class="bar"></span>
+        <span class="bar"></span>
+      </button>
       <div class="top-actions">
         <button class="icon-btn" id="downloadBtn" type="button"
                 aria-label="Скачать приложение" title="Скачать приложение">
@@ -1299,10 +1340,6 @@
       </div>
 
       <div class="dots" id="dots" aria-hidden="true"></div>
-      <div class="hint">
-        Свайп <b>влево</b> — следующий день · свайп <b>вправо</b> — предыдущий<br>
-        Нажми <b>карандаш</b>, чтобы менять уроки и время
-      </div>
     </div>
 
     <!-- Экран домашних заданий -->
@@ -1315,25 +1352,21 @@
       </div>
 
       <div class="dots" id="hwDots" aria-hidden="true"></div>
-      <div class="hint">
-        Свайп <b>влево</b> — следующий день · свайп <b>вправо</b> — предыдущий<br>
-        Запиши домашку к любому уроку — она сохранится сама
-      </div>
     </div>
 
     <!-- Экран будильника -->
     <div class="view" id="alarmView" hidden>
       <div class="card" id="alarmCard">
         <h2 class="day-title">Будильник</h2>
+
+        <div class="ringtone-box" id="ringtoneBox"></div>
+        <input type="file" id="ringtoneInput" accept="audio/*,video/*" hidden>
+
         <div class="alarm-list" id="alarmList"></div>
         <div style="position:relative;z-index:1;margin-top:14px;">
           <button class="add-btn" id="addAlarmBtn" type="button">
             <span class="plus">+</span> Добавить будильник
           </button>
-        </div>
-        <div class="hint">
-          Будильник звонит, пока приложение открыто.<br>
-          Разреши <b>уведомления</b> — и придёт напоминание, даже если вкладка свернулась
         </div>
       </div>
     </div>
@@ -1344,8 +1377,9 @@
   const OLD_KEY = 'school_schedule_v1';
   const HW_KEY = 'school_homework_v1';
   const ALARM_KEY = 'school_alarms_v1';
+  const RING_DB = 'school_alarm_ringtone';
 
-  const APP_URL = 'https://github.com/georalekseev-creator/lessons_schedule/raw/refs/heads/main/дневник.apk';
+  const APP_URL = 'https://github.com/georalekseev-creator/lessons_schedule/raw/refs/heads/main/%D0%B4%D0%BD%D0%B5%D0%B2%D0%BD%D0%B8%D0%BA.apk';
 
   const dayNames = ['Понедельник', 'Вторник', 'Среда', 'Четверг', 'Пятница', 'Суббота'];
   const colors = ['#6c8cff', '#a78bfa', '#f472b6', '#fbbf24', '#34d399', '#22d3ee'];
@@ -1470,43 +1504,341 @@
     try { localStorage.setItem(ALARM_KEY, JSON.stringify(alarms)); } catch (e) {}
   }
 
+  /* ===== Звук: контекст и разблокировка ===== */
   let ringing = false;
-  let ringInterval = null;
   let audioCtx = null;
   let beepFlip = false;
   const lastFired = {};
 
-  function beepOnce() {
+  function ensureAudioCtx() {
     try {
       if (!audioCtx) audioCtx = new (window.AudioContext || window.webkitAudioContext)();
-      if (audioCtx.state === 'suspended') {
-        audioCtx.resume().catch(() => {});
+      if (audioCtx.state === 'suspended') audioCtx.resume().catch(() => {});
+      return audioCtx;
+    } catch (e) { return null; }
+  }
+
+  // Разблокировка звука первым касанием (требование браузеров)
+  (function unlockAudio() {
+    const unlock = () => {
+      const ctx = ensureAudioCtx();
+      if (ctx) {
+        try {
+          const silent = ctx.createBuffer(1, 1, 22050);
+          const s = ctx.createBufferSource();
+          s.buffer = silent;
+          s.connect(ctx.destination);
+          s.start();
+        } catch (e) {}
       }
-      const o = audioCtx.createOscillator();
-      const g = audioCtx.createGain();
+      document.removeEventListener('pointerdown', unlock);
+      document.removeEventListener('touchstart', unlock);
+    };
+    document.addEventListener('pointerdown', unlock);
+    document.addEventListener('touchstart', unlock);
+  })();
+
+  function beepOnce() {
+    try {
+      const ctx = ensureAudioCtx();
+      if (!ctx) return;
+      const o = ctx.createOscillator();
+      const g = ctx.createGain();
       o.type = 'sine';
       o.frequency.value = beepFlip ? 660 : 880;
       beepFlip = !beepFlip;
-      g.gain.setValueAtTime(0.0001, audioCtx.currentTime);
-      g.gain.exponentialRampToValueAtTime(0.3, audioCtx.currentTime + 0.03);
-      g.gain.exponentialRampToValueAtTime(0.0001, audioCtx.currentTime + 0.4);
+      g.gain.setValueAtTime(0.0001, ctx.currentTime);
+      g.gain.exponentialRampToValueAtTime(0.3, ctx.currentTime + 0.03);
+      g.gain.exponentialRampToValueAtTime(0.0001, ctx.currentTime + 0.4);
       o.connect(g);
-      g.connect(audioCtx.destination);
+      g.connect(ctx.destination);
       o.start();
-      o.stop(audioCtx.currentTime + 0.45);
+      o.stop(ctx.currentTime + 0.45);
     } catch (e) {}
   }
 
-  function startBeep() {
-    stopBeep();
-    beepOnce();
-    ringInterval = setInterval(beepOnce, 700);
+  /* ===== Мелодия будильника (IndexedDB) ===== */
+  let ringBuffer = null;      // декодированный звук (Web Audio)
+  let ringBlob = null;        // исходный файл (mp3 / видео)
+  let ringFileName = '';
+  let ringMode = null;        // 'buffer' | 'element' | null
+  let ringSource = null;      // текущий источник при звонке
+  let ringAudio = null;       // текущий <audio> при звонке
+  let ringPreviewSource = null;
+  let ringPreviewAudio = null;
+  let ringPlaying = false;
+  let ringInterval = null;
+
+  function openRingDB() {
+    return new Promise((resolve, reject) => {
+      const req = indexedDB.open(RING_DB, 1);
+      req.onupgradeneeded = () => {
+        if (!req.result.objectStoreNames.contains('files')) {
+          req.result.createObjectStore('files');
+        }
+      };
+      req.onsuccess = () => resolve(req.result);
+      req.onerror = () => reject(req.error);
+    });
   }
-  function stopBeep() {
+
+  async function saveRingtoneFile(name, blob) {
+    try {
+      const db = await openRingDB();
+      await new Promise((res, rej) => {
+        const tx = db.transaction('files', 'readwrite');
+        tx.objectStore('files').put({ name: name, data: blob }, 'ringtone');
+        tx.oncomplete = () => res();
+        tx.onerror = () => rej(tx.error);
+      });
+    } catch (e) {}
+  }
+
+  async function loadRingtoneFile() {
+    try {
+      const db = await openRingDB();
+      return await new Promise((res) => {
+        const tx = db.transaction('files', 'readonly');
+        const rq = tx.objectStore('files').get('ringtone');
+        rq.onsuccess = () => res(rq.result || null);
+        rq.onerror = () => res(null);
+      });
+    } catch (e) { return null; }
+  }
+
+  async function removeRingtoneFile() {
+    try {
+      const db = await openRingDB();
+      await new Promise((res) => {
+        const tx = db.transaction('files', 'readwrite');
+        tx.objectStore('files').delete('ringtone');
+        tx.oncomplete = () => res();
+        tx.onerror = () => res();
+      });
+    } catch (e) {}
+  }
+
+  const ringtoneBox = document.getElementById('ringtoneBox');
+  const ringtoneInput = document.getElementById('ringtoneInput');
+
+  function renderRingtone() {
+    ringtoneBox.innerHTML = '';
+    ringtoneBox.classList.toggle('loaded', !!ringFileName);
+
+    if (!ringFileName) {
+      const btn = document.createElement('button');
+      btn.type = 'button';
+      btn.className = 'add-btn';
+      btn.style.marginTop = '0';
+      btn.innerHTML = `<span class="plus">🎵</span> Загрузить музыку для будильника`;
+      btn.addEventListener('click', () => ringtoneInput.click());
+      ringtoneBox.appendChild(btn);
+      return;
+    }
+
+    const icon = document.createElement('span');
+    icon.className = 'ringtone-icon';
+    icon.textContent = '🎵';
+
+    const info = document.createElement('div');
+    info.className = 'ringtone-info';
+
+    const title = document.createElement('div');
+    title.className = 'ringtone-title';
+    title.textContent = ringFileName;
+
+    const sub = document.createElement('div');
+    sub.className = 'ringtone-sub';
+    sub.textContent = 'Мелодия будильника';
+
+    info.appendChild(title);
+    info.appendChild(sub);
+
+    const btns = document.createElement('div');
+    btns.className = 'ringtone-btns';
+
+    const playBtn = document.createElement('button');
+    playBtn.type = 'button';
+    playBtn.className = 'ringtone-btn';
+    playBtn.textContent = '▶';
+    playBtn.setAttribute('aria-label', 'Прослушать мелодию');
+    playBtn.addEventListener('click', toggleRingPreview);
+
+    const delBtn = document.createElement('button');
+    delBtn.type = 'button';
+    delBtn.className = 'ringtone-btn';
+    delBtn.textContent = '✕';
+    delBtn.setAttribute('aria-label', 'Удалить мелодию');
+    delBtn.addEventListener('click', async () => {
+      stopRingPreview();
+      ringBuffer = null;
+      ringBlob = null;
+      ringFileName = '';
+      ringMode = null;
+      await removeRingtoneFile();
+      renderRingtone();
+      renderAlarms();
+    });
+
+    btns.appendChild(playBtn);
+    btns.appendChild(delBtn);
+
+    ringtoneBox.appendChild(icon);
+    ringtoneBox.appendChild(info);
+    ringtoneBox.appendChild(btns);
+  }
+
+  function stopRingPreview() {
+    if (ringPreviewSource) {
+      try { ringPreviewSource.stop(); } catch (e) {}
+      ringPreviewSource = null;
+    }
+    if (ringPreviewAudio) {
+      try { ringPreviewAudio.pause(); } catch (e) {}
+      ringPreviewAudio = null;
+    }
+    ringPlaying = false;
+    const btn = ringtoneBox.querySelector('.ringtone-btn');
+    if (btn) {
+      btn.classList.remove('playing');
+      btn.textContent = '▶';
+    }
+  }
+
+  function toggleRingPreview() {
+    if (ringPlaying) { stopRingPreview(); return; }
+    if (!ringBlob) return;
+    ensureAudioCtx();
+
+    if (ringMode === 'buffer' && ringBuffer && audioCtx) {
+      const s = audioCtx.createBufferSource();
+      s.buffer = ringBuffer;
+      s.connect(audioCtx.destination);
+      s.start();
+      ringPreviewSource = s;
+    } else if (ringBlob) {
+      const a = new Audio(URL.createObjectURL(ringBlob));
+      a.volume = 1;
+      a.play().catch(() => {});
+      ringPreviewAudio = a;
+    }
+
+    ringPlaying = true;
+    const btn = ringtoneBox.querySelector('.ringtone-btn');
+    if (btn) {
+      btn.classList.add('playing');
+      btn.textContent = '■';
+    }
+    // превью играет 15 секунд, потом само останавливается
+    setTimeout(() => { if (ringPlaying) stopRingPreview(); }, 15000);
+  }
+
+  ringtoneInput.addEventListener('change', async () => {
+    const file = ringtoneInput.files && ringtoneInput.files[0];
+    ringtoneInput.value = '';
+    if (!file) return;
+
+    const ctx = ensureAudioCtx();
+    let buf = null;
+
+    if (ctx) {
+      try {
+        const ab = await file.arrayBuffer();
+        buf = await ctx.decodeAudioData(ab);
+      } catch (e) { buf = null; }
+    }
+
+    if (buf) {
+      ringBuffer = buf;
+      ringBlob = file;
+      ringMode = 'buffer';
+    } else {
+      // декодировать не удалось — играем файл напрямую (обычно работает с mp3/видео)
+      ringBuffer = null;
+      ringBlob = file;
+      ringMode = 'element';
+    }
+    ringFileName = file.name;
+
+    await saveRingtoneFile(file.name, file);
+    renderRingtone();
+    renderAlarms();
+  });
+
+  // Восстановление сохранённой мелодии при запуске
+  (async function initRingtone() {
+    const saved = await loadRingtoneFile();
+    if (!saved || !saved.data) { renderRingtone(); return; }
+
+    ringBlob = saved.data;
+    ringFileName = saved.name || 'Мелодия';
+    const ctx = ensureAudioCtx();
+
+    if (ctx) {
+      try {
+        const ab = await saved.data.arrayBuffer();
+        ringBuffer = await ctx.decodeAudioData(ab);
+        ringMode = 'buffer';
+      } catch (e) {
+        ringMode = 'element';
+      }
+    } else {
+      ringMode = 'element';
+    }
+    renderRingtone();
+  })();
+
+  /* ===== Играние мелодии при звонке ===== */
+  function stopRingtone() {
+    if (ringSource) {
+      try { ringSource.stop(); } catch (e) {}
+      ringSource = null;
+    }
+    if (ringAudio) {
+      try { ringAudio.pause(); } catch (e) {}
+      ringAudio = null;
+    }
+    stopBeepFallback();
+  }
+
+  function stopBeepFallback() {
     if (ringInterval) {
       clearInterval(ringInterval);
       ringInterval = null;
     }
+  }
+
+  function startBeep() {
+    stopBeepFallback();
+    beepOnce();
+    ringInterval = setInterval(beepOnce, 700);
+  }
+
+  function playRingtone() {
+    ensureAudioCtx();
+    if (ringMode === 'buffer' && ringBuffer && audioCtx) {
+      try {
+        const s = audioCtx.createBufferSource();
+        s.buffer = ringBuffer;
+        s.loop = true;
+        s.connect(audioCtx.destination);
+        s.start();
+        ringSource = s;
+        return;
+      } catch (e) {}
+    }
+    if (ringBlob) {
+      try {
+        const a = new Audio(URL.createObjectURL(ringBlob));
+        a.loop = true;
+        a.volume = 1;
+        const p = a.play();
+        if (p && p.catch) p.catch(() => {});
+        ringAudio = a;
+        return;
+      } catch (e) {}
+    }
+    startBeep(); // запасной вариант, если мелодии нет
   }
 
   function checkAlarms() {
@@ -1528,8 +1860,9 @@
   function fireAlarm(a) {
     ringing = true;
     ringTime.textContent = a.time;
+    ringText.textContent = ringFileName ? ('Сработал будильник — ' + ringFileName) : 'Сработал будильник';
     ringBackdrop.classList.add('open');
-    startBeep();
+    playRingtone();
     try {
       if (navigator.vibrate) navigator.vibrate([300, 200, 300, 200, 300]);
     } catch (e) {}
@@ -1611,6 +1944,7 @@
 
   const ringBackdrop = document.getElementById('ringBackdrop');
   const ringTime = document.getElementById('ringTime');
+  const ringText = document.getElementById('ringText');
   const ringStop = document.getElementById('ringStop');
 
   const welcomeName = document.getElementById('welcomeName');
@@ -1711,26 +2045,15 @@
     return isLessonNow(lesson);
   }
 
-  function syncMenuBtnPosition() {
-    if (document.body.classList.contains('setup-mode')) return;
-    const topbar = document.querySelector('.topbar');
-    if (!topbar) return;
-    const r = topbar.getBoundingClientRect();
-    menuBtn.style.top = (r.bottom - 46) + 'px';
-    menuBtn.style.left = r.left + 'px';
-  }
-
   function openDrawer() {
     drawer.classList.add('open');
     drawerOverlay.classList.add('open');
-    menuBtn.classList.add('open');
     menuBtn.setAttribute('aria-expanded', 'true');
   }
 
   function closeDrawer() {
     drawer.classList.remove('open');
     drawerOverlay.classList.remove('open');
-    menuBtn.classList.remove('open');
     menuBtn.setAttribute('aria-expanded', 'false');
     clearTimeout(pendingCloseTimer);
   }
@@ -1848,7 +2171,6 @@
     function begin(e) {
       if (deleted || rafId) return;
 
-      // Нажатие на карандаш не запускает удержание для удаления
       if (e.target.closest('button')) return;
       if (e.button !== undefined && e.button !== 0) return;
 
@@ -2065,7 +2387,6 @@
     renderDrawer();
     if (currentView === 'hw') renderHw();
     if (currentView === 'alarm') renderAlarms();
-    requestAnimationFrame(syncMenuBtnPosition);
   }
 
   function animateEnter(panel) {
@@ -2290,7 +2611,6 @@
     const newPos = schedule[index].length - 1;
     enterIndex = newPos;
     render();
-    requestAnimationFrame(syncMenuBtnPosition);
 
     requestAnimationFrame(() => {
       const el = lessonsEl.querySelector(`.lesson-panel[data-pos="${newPos}"]`);
@@ -2311,7 +2631,6 @@
       saveNow();
       busy = false;
       render();
-      requestAnimationFrame(syncMenuBtnPosition);
     });
   }
 
@@ -2345,7 +2664,6 @@
       .then(() => {
         card.getAnimations().forEach(a => a.cancel());
         animating = false;
-        syncMenuBtnPosition();
       })
       .catch(() => {
         card.getAnimations().forEach(a => a.cancel());
@@ -2362,7 +2680,6 @@
     editBtn.title = editing ? 'Готово' : 'Редактировать';
     if (!editing) saveNow();
     render();
-    requestAnimationFrame(syncMenuBtnPosition);
   });
 
   /* ===== Свайпы расписания ===== */
@@ -2428,7 +2745,7 @@
     if (named.length === 0) {
       const empty = document.createElement('p');
       empty.className = 'hw-empty';
-      empty.textContent = 'В этот день уроков нет — добавь их в расписании';
+      empty.textContent = 'В этот день уроков нет';
       hwList.appendChild(empty);
       return;
     }
@@ -2564,7 +2881,9 @@
     if (alarms.length === 0) {
       const empty = document.createElement('p');
       empty.className = 'alarm-empty';
-      empty.textContent = 'Пока нет будильников — добавь первый';
+      empty.textContent = ringFileName
+        ? 'Пока нет будильников'
+        : 'Пока нет будильников — сначала загрузи мелодию';
       alarmList.appendChild(empty);
       return;
     }
@@ -2597,6 +2916,7 @@
       const tr = document.createElement('span');
       tr.className = 'track';
       cb.addEventListener('change', () => {
+        ensureAudioCtx();
         a.enabled = cb.checked;
         saveAlarmsNow();
         renderAlarms();
@@ -2632,7 +2952,16 @@
     alarmModal.classList.remove('open');
   }
 
-  addAlarmBtn.addEventListener('click', openAlarmModal);
+  // Пока мелодия не загружена — вместо будильника открываем выбор файла
+  addAlarmBtn.addEventListener('click', () => {
+    if (!ringBuffer && !ringBlob) {
+      showView('alarm');
+      ringtoneInput.click();
+      return;
+    }
+    openAlarmModal();
+  });
+
   cancelAlarm.addEventListener('click', closeAlarmModal);
   alarmModal.addEventListener('click', (e) => {
     if (e.target === alarmModal) closeAlarmModal();
@@ -2650,10 +2979,12 @@
     closeAlarmModal();
     renderAlarms();
     requestNotify();
+    // «прогрев» звука, чтобы звонок не заблокировал браузер
+    ensureAudioCtx();
   });
 
   ringStop.addEventListener('click', () => {
-    stopBeep();
+    stopRingtone();
     ringBackdrop.classList.remove('open');
     ringing = false;
   });
@@ -2732,13 +3063,7 @@
     saveAlarmsNow();
   });
 
-  window.addEventListener('resize', syncMenuBtnPosition);
-  window.addEventListener('scroll', syncMenuBtnPosition, { passive: true });
-
   updateUI();
-  requestAnimationFrame(syncMenuBtnPosition);
-  setTimeout(syncMenuBtnPosition, 50);
-  setTimeout(syncMenuBtnPosition, 250);
 </script>
 
 </body>
